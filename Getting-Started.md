@@ -2,7 +2,7 @@
 
 This guide walks you through setting up the JWNetworkUtility plugin test environment step by step.
 
-※ If you can't see the image clearly, use browser Zoom In/Out.
+**※ If you can't see the image clearly, use browser Zoom In/Out.**
 
 ---
 
