@@ -12,7 +12,7 @@
   - **Auto Token Refresh** — 401 responses automatically trigger a single refresh per service type
   - **Pending Requests** — Pending requests are queued during token refresh and drained on success
   - **Retry & Timeout** — Configurable retry on 5xx, timeout, and network errors via `FJWNU_RequestConfig`
-  - **Blueprint Support** — Full Blueprint exposure through `UJWNU_BFL_ApiClientService`;
+  - **Blueprint Support** — Full Blueprint exposure through `UJWNU_BFL_ApiClientService`
   - **Job Handle Pattern** — `UJWNU_HttpRequestJobHandle` survives 401 refresh cycles and exposes interfaces
   - **Response Normalization** — All non-2xx responses converted to a consistent JSON error structure
   - **Steam Auth** — Steam auth ticket acquisition via `UJWNU_GIS_SteamWorks`
