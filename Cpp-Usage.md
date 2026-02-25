@@ -19,7 +19,7 @@ The plugin exposes two C++ entry points on `UJWNU_GIS_ApiClientService`:
 | Function | Response delivery | Use when |
 |---|---|---|
 | `CallApi_Template<T>()` | Typed struct via `TFunction` callback | You want automatic JSON→struct parsing |
-| `CallApi_NoTemplate()` | Raw `FString` via delegate callback | You need the raw body or custom parsing, Blueprint |
+| `CallApi_NoTemplate()` | Raw `FString` via delegate callback | You need the raw body or custom parsing |
 
 Both are **static** functions — no subsystem pointer needed. Both return a
 `UJWNU_HttpRequestJobHandle*` for cancellation and status checks, and both support
