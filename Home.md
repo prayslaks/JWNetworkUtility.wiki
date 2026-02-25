@@ -19,19 +19,6 @@
 
   ---
 
-  ## Architecture Overview
-
-  Blueprint Layer      UJWNU_BFL_ApiClientService
-  Handle Layer         UJWNU_HttpRequestJobHandle
-  Service Layer        UJWNU_GIS_ApiClientService   ← 401 refresh queue
-  Provider Layer       UJWNU_GIS_ApiIdentityProvider / ApiHostProvider
-  Transport Layer      UJWNU_GIS_HttpClientHelper / HttpRequestJobProcessor / HttpRequestJob
-  Utility              UJWNU_GIS_CustomCodeHelper / SteamWorks
-
-  See [Architecture](https://github.com/prayslaks/JWNetworkUtility/wiki/Architecture) for the full layer diagram and class reference.
-
-  ---
-
   ## Navigation
 
   | Page | Description |
