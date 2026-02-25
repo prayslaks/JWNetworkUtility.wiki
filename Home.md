@@ -15,7 +15,6 @@
   - **Blueprint Support** — Full Blueprint exposure through `UJWNU_BFL_ApiClientService`
   - **Job Handle Pattern** — `UJWNU_HttpRequestJobHandle` survives 401 refresh cycles and exposes interfaces
   - **Response Normalization** — All non-2xx responses converted to a consistent JSON error structure
-  - **Steam Auth** — Steam auth ticket acquisition via `UJWNU_GIS_SteamWorks`
   - **Test Server** — Bundled FastAPI server with auth, data CRUD, delay/status simulation
 
   ---
