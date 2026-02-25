@@ -35,7 +35,7 @@
   ---
   Requirements
 
-  - Unreal Engine 5.6
+  - Unreal Engine 5.6+
   - Windows (DPAPI used for refresh token encryption)
   - OnlineSubsystemSteam (optional, for Steam auth ticket)
 
