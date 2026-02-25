@@ -1,7 +1,12 @@
-### Configure Host Addresses
+## Configure Host Addresses
 
-The plugin reads server addresses from `Config/DefaultJWNetworkUtility.ini`.
-The default values point to the local test server:
+The plugin reads server addresses from `Config/DefaultJWNetworkUtility.ini`,
+with a two-step lookup:
+
+1. **Host project** `Config/DefaultJWNetworkUtility.ini` (takes priority)
+2. **Plugin** `Config/DefaultJWNetworkUtility.ini` (fallback)
+
+The plugin ships with these defaults pointing to the local test server:
 
 ```ini
 [/Script/JWNetworkUtility.JWNU_GIS_ApiHostProvider]
@@ -9,12 +14,20 @@ GameServer="127.0.0.1:5000"
 AuthServer="127.0.0.1:5000"
 ```
 
-Modify these values if you are using a remote server or a different port.
-To override them in a host project, add the same section to the project's `Config/DefaultJWNetworkUtility.ini`.
+To point to a remote server, add the section to your **host project's**
+`Config/DefaultJWNetworkUtility.ini` — the plugin file is left unchanged:
+
+```ini
+[/Script/JWNetworkUtility.JWNU_GIS_ApiHostProvider]
+GameServer="api.example.com:443"
+AuthServer="auth.example.com:443"
+```
 
 ### Adding a New Service Type
 
-`GameServer` and `AuthServer` are the two service types built into the plugin. To add a new one (e.g. `ShopServer`), three files must be edited:
+`GameServer` and `AuthServer` are the two service types built into the plugin.
+To add a new one (e.g. `ShopServer`), **two** files must be edited — no C++ changes
+to `ApiHostProvider` are needed.
 
 **1. Add the enum value — `Source/JWNetworkUtility/Public/JWNetworkUtilityTypes.h`**
 
@@ -28,17 +41,7 @@ enum class EJWNU_ServiceType : uint8
 };
 ```
 
-**2. Register the host key — `Source/JWNetworkUtility/Private/JWNU_GIS_ApiHostProvider.cpp`**
-
-Add a `TryLoad` call for the new enum value inside `Initialize`:
-
-```cpp
-TryLoad(EJWNU_ServiceType::GameServer, TEXT("GameServer"));
-TryLoad(EJWNU_ServiceType::AuthServer, TEXT("AuthServer"));
-TryLoad(EJWNU_ServiceType::ShopServer, TEXT("ShopServer"));   // ← add here
-```
-
-**3. Add the INI entry — `Config/DefaultJWNetworkUtility.ini`**
+**2. Add the INI entry — `Config/DefaultJWNetworkUtility.ini`**
 
 ```ini
 [/Script/JWNetworkUtility.JWNU_GIS_ApiHostProvider]
@@ -47,4 +50,47 @@ AuthServer="127.0.0.1:5000"
 ShopServer="127.0.0.1:6000"   ; ← add here
 ```
 
-After rebuilding, the new `ShopServer` service type is available in both C++ and Blueprint as `EJWNU_ServiceType::ShopServer`.
+After rebuilding, `EJWNU_ServiceType::ShopServer` is available in both C++ and Blueprint.
+`ApiHostProvider` discovers the new value automatically via reflection — no registration code required.
+
+---
+
+## Configure HTTP Request Behavior
+
+`UJWNU_GIS_HttpClientHelper` exposes a `DefaultRequestConfig` property via UE's config
+system (`UCLASS(Config=JWNetworkUtility)`), so it can be overridden from the host project's
+`Config/DefaultJWNetworkUtility.ini`.
+
+| Field | Default | Description |
+|---|---|---|
+| `MaxRetries` | `3` | Maximum attempts (1 = no retry) |
+| `RetryDelaySeconds` | `1.0` | Delay between retries (seconds) |
+| `TimeoutSeconds` | `30.0` | Request timeout (seconds) |
+| `bRetryOn5XX` | `true` | Retry on 5xx server errors |
+| `bRetryOnTimeout` | `true` | Retry on timeout |
+| `bRetryOnNetworkError` | `true` | Retry on network errors |
+
+To override in your host project, add to `Config/DefaultJWNetworkUtility.ini`:
+
+```ini
+[/Script/JWNetworkUtility.JWNU_GIS_HttpClientHelper]
+DefaultRequestConfig=(MaxRetries=3,RetryDelaySeconds=1.000000,TimeoutSeconds=30.000000,bRetryOn5XX=True,bRetryOnTimeout=True,bRetryOnNetworkError=True)
+```
+
+---
+
+## Console Variables
+
+| CVar | Default | Description |
+|---|---|---|
+| `JWNU.DebugScreen` | `false` | Show on-screen debug messages for the token refresh flow |
+
+Toggle via the UE console:
+
+```
+JWNU.DebugScreen 1
+JWNU.DebugScreen 0
+```
+
+See [Authentication Flow](https://github.com/prayslaks/JWNetworkUtility/wiki/Authentication-Flow)
+for the full list of debug messages and their colors.
