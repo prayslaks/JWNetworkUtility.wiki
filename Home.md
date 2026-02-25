@@ -1,6 +1,6 @@
   # JWNetworkUtility
                                                                                                                                                                                                                                                                                                                     
-  **Unreal Engine 5.6 plugin — Layered HTTP API client with JWT authentication, automatic token refresh, retry/timeout handling, and Blueprint support.**                                                                                                                                                           
+  **Unreal Engine 5.6+ plugin — Layered HTTP API client with JWT authentication, automatic token refresh, retry/timeout handling, and Blueprint support.**                                                                                                                                                           
 
   > Status: Beta &nbsp;|&nbsp; Author: prayslaks &nbsp;|&nbsp; Engine: UE 5.6+
 
