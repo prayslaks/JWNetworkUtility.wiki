@@ -176,10 +176,7 @@ On the other side DPAPI-encrypts and saves a refresh token container to disk.
 Retrieve or set the UserId stored in `ApiIdentityProvider`. This is a single `FString` shared
 across all service types and lives in memory only.
 
-```
-GetUserId(WorldContextObject) → FString
-SetUserId(WorldContextObject, InUserId)
-```
+<img width="1567" alt="UnrealEditor_UDLzprn6xj" src="https://github.com/user-attachments/assets/2f0aab9e-2738-49b6-83b3-ad0e3ca4abcd" />
 
 `SetUserId` is typically called after a successful login response before any authenticated
 `CallApi` calls are made.
@@ -190,23 +187,6 @@ SetUserId(WorldContextObject, InUserId)
 
 Returns the resolved host URL for a `ServiceType` as configured in `DefaultJWNetworkUtility.ini`.
 
-```
-GetHost(WorldContextObject, ServiceType, OutHost FString) → bool
-```
+<img width="1567" alt="image" src="https://github.com/user-attachments/assets/366c86bd-6106-42eb-b6ca-a53d03f9e79a" />
 
 Returns `false` if the host is not configured or the provider is unavailable.
-
----
-
-### `ClearSession`
-
-Resets the access token for a specific `ServiceType` back to its default "invalid" state,
-**without** clearing the UserId. Use this after a logout that only invalidates one server's
-session.
-
-```
-ClearSession(WorldContextObject, ServiceType)
-```
-
-> **Note:** To fully log out, also call `SaveRefreshTokenContainer` with an empty container
-> (or delete the `.bin` file) so that the refresh token is not reused on the next startup.
