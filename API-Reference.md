@@ -7,7 +7,6 @@
 3. [Delegates](#3-delegates)
 4. [Console Variables](#4-console-variables)
 
----
 
 ## 1. Enums
 
@@ -21,7 +20,6 @@ access token from their respective providers.
 | `GameServer` | Primary game server |
 | `AuthServer` | Authentication / identity server |
 
----
 
 ### `EJWNU_HttpMethod`
 
@@ -34,7 +32,6 @@ HTTP verb for a request.
 | `Put` | `PUT` |
 | `Delete` | `DELETE` |
 
----
 
 ### `EJWNU_HttpStatusCode` (Not use in current version)
 
@@ -81,7 +78,6 @@ EJWNU_HttpStatusCode JWNU_IntToHttpStatusCode(int32 StatusCode);
 Converts a raw `int32` HTTP status code to `EJWNU_HttpStatusCode`. Returns `NetworkError`
 for code `0` (UE HTTP module failure) and `UnknownError` for any unmapped code.
 
----
 
 ### `EJWNU_ConvertJsonToStructResult`
 
@@ -94,7 +90,6 @@ Result of `ConvertJsonStringToStruct`.
 | `InvalidJSON` | Input string is not valid JSON |
 | `NoMatch` | JSON is valid but fields do not match the struct |
 
----
 
 ### `EJWNU_ConvertStructToJsonResult`
 
@@ -106,7 +101,6 @@ Result of `ConvertStructToJsonString`.
 | `Fail` | Generic serialization failure |
 | `NoMatch` | No matching struct data |
 
----
 
 ### `EJWNU_TokenGetResult`
 
@@ -118,7 +112,6 @@ Result of `LoadRefreshTokenContainer` and `GetAccessTokenContainer`.
 | `Fail` | Load or decryption failed |
 | `Empty` | No token stored (file or memory slot is absent) |
 
----
 
 ### `EJWNU_TokenSetResult`
 
@@ -129,7 +122,6 @@ Result of `SaveRefreshTokenContainer` and `SetAccessTokenContainer`.
 | `Success` | Token saved/set successfully |
 | `Fail` | Save or encryption failed |
 
----
 
 ### `EJWNU_HostGetResult`
 
@@ -141,7 +133,6 @@ Result of host URL lookups inside `ApiHostProvider`.
 | `Fail` | Provider unavailable or lookup failed |
 | `Empty` | INI key exists but the value is empty |
 
----
 
 ## 2. Structs
 
@@ -159,7 +150,6 @@ overridden in `Config/DefaultJWNetworkUtility.ini`.
 | `bRetryOnTimeout` | `bool` | `true` | Retry on timeout |
 | `bRetryOnNetworkError` | `bool` | `true` | Retry on network errors (status code 0) |
 
----
 
 ### `FJWNU_AccessTokenContainer`
 
@@ -173,7 +163,6 @@ In-memory holder for a JWT access token.
 > **Note:** A 30-second buffer is applied when checking expiry — the token is treated as
 > expired if `CurrentTime >= ExpiresAt - 30`.
 
----
 
 ### `FJWNU_RefreshTokenContainer`
 
@@ -184,7 +173,6 @@ Holder for an opaque refresh token. Persisted to disk via DPAPI encryption.
 | `RefreshToken` | `FString` | Opaque refresh token string; defaults to `"TRASH_TOKEN"` |
 | `ExpiresAt` | `int64` | Unix timestamp of expiry; `-1` means never set |
 
----
 
 ### Request Structs
 
@@ -201,7 +189,6 @@ corresponding JSON request body keys.
 | `FJWNU_REQ_AuthRefresh` | `UserId`, `TargetServer`, `RefreshToken` | `POST /auth/refresh` |
 | `FJWNU_REQ_Data` | `Data` | `POST/PUT /api/data` |
 
----
 
 ### Response Structs
 
@@ -211,7 +198,6 @@ corresponding JSON request body keys.
 | `FJWNU_RES_AuthRefresh` | `FJWNU_RES_Base` | `AccessToken`, `ExpiresAt (int64)`, `RefreshToken`, `RefreshTokenExpiresAt (int64)`, `UserId` | `POST /auth/login`, `POST /auth/refresh` |
 | `FJWNU_RES_Data` | `FJWNU_RES_Base` | `Data (FString)` | `GET/POST/PUT/DELETE /api/data` |
 
----
 
 ## 3. Delegates
 
@@ -224,7 +210,6 @@ All delegates are declared in `JWNetworkUtilityDelegates.h`.
 | `FOnHttpRequestJobRetryDelegate` | `(int32 AttemptNumber)` | `UJWNU_HttpRequestJob` on each retry; `AttemptNumber` starts at 2 |
 | `FOnHttpRequestJobCompletedDelegate` | `(bool bNetworkAvailable, int32 StatusCode, FString ResponseBody)` | `UJWNU_HttpRequestJob` when the request finishes (after all retries) |
 
----
 
 ### Mid-Level (HttpClientHelper)
 
@@ -232,7 +217,6 @@ All delegates are declared in `JWNetworkUtilityDelegates.h`.
 |---|---|---|
 | `FOnHttpRequestCompletedDelegate` | `(int32 StatusCode, FString ResponseBody)` | `UJWNU_GIS_HttpClientHelper` after response normalization |
 
----
 
 ### High-Level (Service / Blueprint Layer)
 
@@ -247,7 +231,6 @@ All delegates are declared in `JWNetworkUtilityDelegates.h`.
 > `FOnHttpRequestJobRetryDelegate`. Pass them to `CallApi` and `SendHttpRequest` via the
 > event delegate pins in Blueprint.
 
----
 
 ## 4. Console Variables
 
