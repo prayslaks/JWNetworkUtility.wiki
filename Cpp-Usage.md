@@ -452,13 +452,3 @@ IdentityProvider->SetUserId(LoginResponse.UserId);
 // Read anywhere
 FString UserId = IdentityProvider->GetUserId();
 ```
-
-### Clear Session
-
-Resets the access token for a `ServiceType` back to its default invalid state while
-keeping the UserId intact. Call this after a logout that only invalidates one server's
-session.
-
-```cpp
-IdentityProvider->ClearSession(EJWNU_ServiceType::GameServer);
-```
