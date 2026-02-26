@@ -200,5 +200,5 @@ The following messages are displayed at key points in the token refresh flow:
 These messages are rendered via `GEngine->AddOnScreenDebugMessage` using the
 `JWNU_SCREEN_DEBUG` macro defined in `JWNetworkUtility.h`.
 
-See [Configure](https://github.com/prayslaks/JWNetworkUtility/wiki/Configure) for the full
+See [Configuration](https://github.com/prayslaks/JWNetworkUtility/wiki/Configuration) for the full
 console variable reference.
