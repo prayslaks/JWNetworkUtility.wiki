@@ -42,19 +42,9 @@ Key nodes at a glance:
 The primary request node. Resolves the host URL and access token from config automatically,
 and handles 401 token refresh transparently.
 
-```
-CallApi(
-    WorldContextObject,  // implicit
-    ServiceType,         // EJWNU_ServiceType
-    Method,              // EJWNU_HttpMethod
-    Endpoint,            // FString  e.g. "/api/data"
-    ContentBody,         // FString  JSON body (empty for GET)
-    QueryParams,         // TMap<FString,FString>
-    OnHttpResponse,      // FOnHttpResponseBPEvent delegate pin
-    OnRetry,             // FOnHttpRequestJobRetryBPEvent delegate pin
-    bRequiresAuth        // bool  (false skips all token logic)
-) → UJWNU_HttpRequestJobHandle*
-```
+<img width="1567" alt="UnrealEditor_yxCIurYddk" src="https://github.com/user-attachments/assets/6c5b310e-1cf0-4d3a-b526-625fa0cb1446" />
+
+<img width="1567" alt="UnrealEditor_bIignMT81b" src="https://github.com/user-attachments/assets/8fc75aed-7a14-44ab-98c0-89278685691a" />
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -79,18 +69,9 @@ Lower-level variant. Sends to an explicit full URL with an explicit token. Use t
 need to call an endpoint outside the configured `ServiceType` hosts, or when you manage tokens
 manually.
 
-```
-SendHttpRequest(
-    WorldContextObject,  // implicit
-    Method,              // EJWNU_HttpMethod
-    URL,                 // FString  full URL e.g. "http://127.0.0.1:5000/api/data"
-    AuthToken,           // FString  Bearer token value
-    ContentBody,         // FString
-    QueryParams,         // TMap<FString,FString>
-    OnHttpResponse,      // FOnHttpResponseBPEvent
-    OnRetry              // FOnHttpRequestJobRetryBPEvent
-) → UJWNU_HttpRequestJobHandle*
-```
+<img width="1569" alt="UnrealEditor_rGH64fezOI" src="https://github.com/user-attachments/assets/2c621768-d3da-40ad-9611-fc473339eb62" />
+
+<img width="1568" alt="image" src="https://github.com/user-attachments/assets/1e73ff21-2c96-464c-9799-345df85b0d84" />
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -109,17 +90,18 @@ SendHttpRequest(
 Both `CallApi` and `SendHttpRequest` return a `UJWNU_HttpRequestJobHandle*`. Keep a reference
 to this object to monitor or cancel the request.
 
-| Function | Returns | Description |
-|---|---|---|
-| `IsRunning()` | `bool` | `true` while the underlying job is active **or** while waiting for a 401 token refresh |
-| `IsCancelled()` | `bool` | `true` after `Cancel()` has been called |
-| `Cancel()` | `void` | Cancels the in-flight job; if a 401 refresh is pending, the retry is skipped |
+<img width="1569" alt="UnrealEditor_nItTbOSVf3" src="https://github.com/user-attachments/assets/efa770a6-c199-49de-b92a-52a0fa4da69f" />
+
+<img width="1568" alt="UnrealEditor_Llljo2CVxF" src="https://github.com/user-attachments/assets/7b16f2a6-0399-48b1-8f34-a54c8f50df31" />
+
+<img width="1568" alt="UnrealEditor_vCQTjmXZeD" src="https://github.com/user-attachments/assets/4f345344-f47c-4046-92b7-28d2c706c7cb" />
 
 **Typical Blueprint pattern:**
 
 1. Store the handle in a local variable when you fire `CallApi`.
 2. Call `IsRunning` at any time to show a loading indicator.
 3. Call `Cancel` on widget close or game mode change to abort the request cleanly.
+4. Call 'Check Request Go or Stop' and implement the logic using Go or Stop branches.
 
 > **Note:** `IsRunning` returns `true` during the 401 refresh window, so polling it is safe
 > for controlling UI state — you do not need to distinguish "waiting for server" from
@@ -129,17 +111,23 @@ to this object to monitor or cancel the request.
 
 ## 4. JSON ↔ Struct Conversion
 
+### `ConvertStructToJsonString`
+
+Serializes a `USTRUCT(BlueprintType)` struct to a JSON object string.
+
+<img width="1568" alt="image" src="https://github.com/user-attachments/assets/1125cdb8-6614-450c-abc6-f00d230328ca" />
+
+| `OutConvertResult` value | Meaning |
+|---|---|
+| `Success` | Serialized successfully; `OutJsonString` is populated |
+| `Fail` | Serialization failed |
+| `NoMatch` | No matching struct data found |
+
 ### `ConvertJsonStringToStruct`
 
 Parses a JSON object string into any `USTRUCT(BlueprintType)` struct.
 
-```
-ConvertJsonStringToStruct(
-    JsonString,       // FString
-    OutConvertResult, // EJWNU_ConvertJsonToStructResult  (exec split)
-    OutStruct         // wildcard USTRUCT pin
-) → bool
-```
+<img width="1567" alt="UnrealEditor_YWhnQlDeqP" src="https://github.com/user-attachments/assets/c111334f-5a12-4ee1-9df1-820c7b7a222a" />
 
 | `OutConvertResult` value | Meaning |
 |---|---|
@@ -147,24 +135,6 @@ ConvertJsonStringToStruct(
 | `Fail` | Conversion failed for an unspecified reason |
 | `InvalidJSON` | The input string is not valid JSON |
 | `NoMatch` | JSON parsed but fields did not match the struct |
-
-### `ConvertStructToJsonString`
-
-Serializes a `USTRUCT(BlueprintType)` struct to a JSON object string.
-
-```
-ConvertStructToJsonString(
-    InStruct,         // wildcard USTRUCT pin
-    OutConvertResult, // EJWNU_ConvertStructToJsonResult  (exec split)
-    OutJsonString     // FString
-) → bool
-```
-
-| `OutConvertResult` value | Meaning |
-|---|---|
-| `Success` | Serialized successfully; `OutJsonString` is populated |
-| `Fail` | Serialization failed |
-| `NoMatch` | No matching struct data found |
 
 > **Note:** Both nodes use `CustomThunk` (`CustomStructureParam`) to accept **any**
 > `USTRUCT(BlueprintType)`. The wildcard pin will show a struct type picker in Blueprint.
@@ -174,70 +144,28 @@ ConvertStructToJsonString(
 
 ## 5. Token Management
 
+### `GetAccessTokenContainer`
+
+Read in-memory access token for a `ServiceType`.
+
+<img width="1568" alt="UnrealEditor_dXRm6IVcsY" src="https://github.com/user-attachments/assets/709fef09-6bbd-46ca-9a69-a05c262293e5" />
+
+> **Note:** You rarely need to call these directly. `CallApi` manages the access token
+> automatically. Use them only when implementing a custom login or token-injection flow.
+
 ### `LoadRefreshTokenContainer`
 
 Loads the DPAPI-encrypted refresh token for a `ServiceType` from
 `Saved/Config/JWNetworkUtility/auth_{ServiceType}.bin`.
 
-```
-LoadRefreshTokenContainer(
-    WorldContextObject,
-    ServiceType,
-    OutTokenGetResult,         // EJWNU_TokenGetResult  (ExpandEnumAsExecs)
-    OutRefreshTokenContainer   // FJWNU_RefreshTokenContainer  (out)
-)
-```
+<img width="1567" alt="image" src="https://github.com/user-attachments/assets/7e90f8d8-0db9-43b9-80cf-00b159fac104" />
 
-Execution splits on `OutTokenGetResult`:
+### `SetAccessTokenContainer` / `SaveRefreshTokenContainer`
 
-| Exec pin | Meaning |
-|---|---|
-| `Success` | Token loaded; `OutRefreshTokenContainer` is valid |
-| `Fail` | Decryption or file read failed |
-| `Empty` | File does not exist (user not previously logged in) |
+Write in-memory access token for a `ServiceType`. The access token is **never** written to disk — it lives only for the duration of the process.
+On the other side DPAPI-encrypts and saves a refresh token container to disk.
 
----
-
-### `SaveRefreshTokenContainer`
-
-DPAPI-encrypts and saves a refresh token container to disk.
-
-```
-SaveRefreshTokenContainer(
-    WorldContextObject,
-    ServiceType,
-    OutTokenSetResult,        // EJWNU_TokenSetResult  (ExpandEnumAsExecs)
-    InRefreshTokenContainer   // FJWNU_RefreshTokenContainer
-)
-```
-
-Execution splits on `OutTokenSetResult`: `Success` or `Fail`.
-
----
-
-### `GetAccessTokenContainer` / `SetAccessTokenContainer`
-
-Read and write the in-memory access token for a `ServiceType`. The access token is **never**
-written to disk — it lives only for the duration of the process.
-
-```
-GetAccessTokenContainer(
-    WorldContextObject,
-    ServiceType,
-    OutTokenGetResult,        // EJWNU_TokenGetResult  (ExpandEnumAsExecs)
-    OutAccessTokenContainer   // FJWNU_AccessTokenContainer  (out)
-)
-
-SetAccessTokenContainer(
-    WorldContextObject,
-    ServiceType,
-    OutTokenSetResult,        // EJWNU_TokenSetResult  (ExpandEnumAsExecs)
-    InAccessTokenContainer    // FJWNU_AccessTokenContainer
-)
-```
-
-> **Note:** You rarely need to call these directly. `CallApi` manages the access token
-> automatically. Use them only when implementing a custom login or token-injection flow.
+<img width="1567" alt="image" src="https://github.com/user-attachments/assets/b3935772-595b-462d-8c0a-fce0cf566d6b" />
 
 ---
 
