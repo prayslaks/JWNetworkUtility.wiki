@@ -7,7 +7,6 @@
 3. [Delegates](#3-delegates)
 4. [Console Variables](#4-console-variables)
 
-
 ## 1. Enums
 
 ### `EJWNU_ServiceType`
