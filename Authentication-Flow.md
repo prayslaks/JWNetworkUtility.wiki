@@ -17,10 +17,9 @@ JWNetworkUtility uses a standard JWT access token + opaque refresh token model. 
 managed **per `ServiceType`** (`GameServer` / `AuthServer`), so each server can have
 independent authentication state. The plugin handles the entire token lifecycle automatically:
 
-- Client-side expiry detection (with a 30-second buffer) before sending requests
-- Automatic token refresh on 401 responses
-- Queue-based fan-out: multiple concurrent requests that hit a 401 are held and re-sent
-  together after a single refresh, avoiding a thundering herd of refresh calls
+- **Client-side expiry** — before sending a request, if the access token is expired (or expires within 30 seconds), the request is queued immediately and a refresh is triggered without ever hitting the server
+- **Server-side 401** — if the token appeared valid client-side but the server returns `401` (e.g. due to clock skew or server-side invalidation), the request is retroactively queued and a refresh is triggered
+- **Queue-based fan-out** — both paths share the same queue mechanism: multiple concurrent requests that trigger a refresh are held and re-sent together after a single refresh, avoiding a thundering herd of refresh calls
 
 ---
 
@@ -193,9 +192,9 @@ The following messages are displayed at key points in the token refresh flow:
 |---|---|---|
 | Access token expired → queue | Yellow | `[JWNU] Access Token Expired — Queuing refresh for {ServiceType}` |
 | 401 response → refresh trigger | Orange | `[JWNU] 401 Unauthorized — Triggering token refresh for {ServiceType}` |
-| Refresh API called | Cyan | `Calling Refresh API → {URL}` |
-| Refresh success → drain queue | Green | `Token Refresh SUCCESS — Draining N pending jobs` |
-| Refresh failure → drain error | Red | `Token Refresh FAILED — {Code}: {Message}` |
+| Refresh API called | Cyan | `[JWNU] Calling Refresh API : {URL}` |
+| Refresh success → drain queue | Green | `[JWNU] Token Refresh SUCCESS — Draining N pending jobs` |
+| Refresh failure → drain error | Red | `[JWNU] Token Refresh FAILED — {Code}: {Message} (N jobs drained)` |
 
 These messages are rendered via `GEngine->AddOnScreenDebugMessage` using the
 `JWNU_SCREEN_DEBUG` macro defined in `JWNetworkUtility.h`.
