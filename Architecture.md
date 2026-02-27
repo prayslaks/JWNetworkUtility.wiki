@@ -62,7 +62,7 @@ replaced or extended without touching the others.
 ├─────────────────────────────────────────────────────┤
 │  Utility                                             │
 │  UJWNU_GIS_CustomCodeHelper  — Error code → FText    │
-│  UJWNU_GIS_SteamWorks        — Steam auth tickets    │
+│  UJWNU_GIS_SteamWorks        — Steam auth tickets (stub only)    │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -101,7 +101,7 @@ all non-2xx responses to a consistent JSON error envelope.
 | `UJWNU_GIS_ApiIdentityProvider` | `UGameInstanceSubsystem` | Access token + refresh token storage, DPAPI encryption, UserId management |
 | `UJWNU_GIS_ApiHostProvider` | `UGameInstanceSubsystem` | Reads host URLs from INI config; discovers `ServiceType` values via reflection |
 | `UJWNU_GIS_CustomCodeHelper` | `UGameInstanceSubsystem` | Converts HTTP status codes to localized `FText` (Korean default) |
-| `UJWNU_GIS_SteamWorks` | `UGameInstanceSubsystem` | Obtains Steam session auth tickets |
+| `UJWNU_GIS_SteamWorks` | `UGameInstanceSubsystem` | Obtains Steam session auth tickets *(stub only — transmission to server not yet implemented)* |
 | `UJWNU_HttpRequestJob` | `UObject` | Single HTTP request lifecycle: retry, timeout, and cancellation |
 | `UJWNU_HttpRequestJobHandle` | `UObject` (`BlueprintType`) | Logical request handle: exposes `Cancel`/`IsRunning`/`IsCancelled`, survives 401 refresh |
 | `UJWNU_BFL_ApiClientService` | `UBlueprintFunctionLibrary` | Blueprint-exposed API surface for all plugin features |
@@ -156,6 +156,8 @@ The following steps trace a `CallApi` call from Blueprint all the way to the ser
 9. **Queue drained** — On refresh success, `DrainPendingJobs_Success` updates the stored
    access token and re-executes all queued jobs with the new token. On failure,
    `DrainPendingJobs_Failure` delivers an error to every queued job's `OnTokenFailed`.
+
+> **Detail:** See [Authentication Flow §3](https://github.com/prayslaks/JWNetworkUtility/wiki/Authentication-Flow#3-401-auto-refresh-flow) for the complete step-by-step refresh flow including handle state transitions.
 
 10. **Response delivered** — The response body (or error envelope) is passed back up through
     `HttpClientHelper` → `ApiClientService` → the `OnHttpResponse` delegate →
