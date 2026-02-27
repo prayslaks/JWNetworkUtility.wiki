@@ -29,6 +29,8 @@ auto-refresh with per-`ServiceType` queuing.
 The layers below (`HttpClientHelper`, `ApiIdentityProvider`, `ApiHostProvider`) are also
 accessible directly for advanced use cases.
 
+> **Blueprint users:** See [Blueprint Usage](https://github.com/prayslaks/JWNetworkUtility/wiki/Blueprint-Usage) for the equivalent Blueprint node documentation.
+
 ---
 
 ## 2. Module Setup
