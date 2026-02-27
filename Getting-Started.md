@@ -1,4 +1,4 @@
-# Getting Started — JWNetworkUtility
+# Getting Started
 
 This guide walks you through setting up the JWNetworkUtility plugin test environment step by step.
 
