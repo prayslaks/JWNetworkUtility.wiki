@@ -68,6 +68,8 @@ AuthServer="127.0.0.1:5000"
 Modify these values if you are using a remote server or a different port.
 To override them in a host project, add the same section to the project's `Config/DefaultJWNetworkUtility.ini`.
 
+> For advanced host configuration and adding new service types, see [Configuration](https://github.com/prayslaks/JWNetworkUtility/wiki/Configuration).
+
 ---
 
 ## 3. Running the Test Server
@@ -170,34 +172,11 @@ When the server starts successfully, the following banner is displayed:
 
 Open [http://127.0.0.1:5000/health](http://127.0.0.1:5000/health) in a browser. A `"Success": true` response confirms the server is running.
 
-### Endpoint Reference
+For the full endpoint reference, see [Test Server](https://github.com/prayslaks/JWNetworkUtility/wiki/Test-Server).
 
-| Method | Path | Auth Required | Description |
-|---|---|:---:|---|
-| GET | `/health` | No | Health check |
-| GET | `/timeout?second=N` | No | Timeout simulation (max 60s) |
-| POST | `/auth/register/send-code` | No | Send email verification code |
-| POST | `/auth/register/verify-code` | No | Verify the code |
-| POST | `/auth/register` | No | Complete registration |
-| POST | `/auth/login` | No | Login (issues JWT) |
-| POST | `/auth/refresh` | No | Refresh the access token |
-| POST | `/auth/logout` | Yes | Logout |
-| POST | `/auth/reset` | No | Reset all server data |
-| GET/POST/PUT/DELETE | `/api/data` | Yes | CRUD test (supports `?delay=N&status=CODE`) |
-| GET | `/debug/users/registered` | No | List registered users (dev) |
-| GET | `/debug/users/active` | No | List active sessions (dev) |
-| GET | `/debug/verifications` | No | Verification code status (dev) |
+### Command-line Options
 
-> **OpenAPI UI:** While the server is running, open [http://127.0.0.1:5000/docs](http://127.0.0.1:5000/docs) to test all endpoints interactively via Swagger UI.
-
-### Command-line Options (`python main.py`)
-
-| Option | Default | Description |
-|---|---|---|
-| `--host` | `0.0.0.0` | Bind host |
-| `--port` | `5000` | Bind port |
-| `--access-token-expire` | `60` | Access token expiry in seconds |
-| `--refresh-token-expire` | `360` | Refresh token expiry in seconds |
+For available options and defaults, see [Test Server](https://github.com/prayslaks/JWNetworkUtility/wiki/Test-Server#4-command-line-options).
 
 Example:
 
@@ -322,13 +301,7 @@ To monitor the token refresh flow in real time, open the Unreal console (`` ` ``
 JWNU.DebugScreen 1
 ```
 
-| Event | Color | Message |
-|---|---|---|
-| Access token expired → queued for refresh | Yellow | `Access Token Expired — Queuing refresh` |
-| 401 response → refresh triggered | Orange | `401 Unauthorized — Triggering token refresh` |
-| Refresh API called | Cyan | `Calling Refresh API → {URL}` |
-| Refresh success → pending jobs resumed | Green | `Token Refresh SUCCESS — Draining N pending jobs` |
-| Refresh failure | Red | `Token Refresh FAILED — {Code}: {Message}` |
+For the full list of debug messages and their colors, see [Authentication Flow §6](https://github.com/prayslaks/JWNetworkUtility/wiki/Authentication-Flow#6-on-screen-debug-messages).
 
 To disable:
 
