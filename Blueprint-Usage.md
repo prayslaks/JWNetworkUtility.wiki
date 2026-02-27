@@ -33,6 +33,8 @@ Key nodes at a glance:
 | `ClearSession` | Reset the access token for a `ServiceType` (UserId preserved) |
 | `GetHost` | Read the configured host URL for a `ServiceType` |
 
+> **C++ users:** See [C++ Usage](https://github.com/prayslaks/JWNetworkUtility/wiki/Cpp-Usage) for the equivalent C++ API.
+
 ---
 
 ## 2. Sending Requests
@@ -190,3 +192,19 @@ Returns the resolved host URL for a `ServiceType` as configured in `DefaultJWNet
 <img width="1567" alt="image" src="https://github.com/user-attachments/assets/366c86bd-6106-42eb-b6ca-a53d03f9e79a" />
 
 Returns `false` if the host is not configured or the provider is unavailable.
+
+---
+
+### `ClearSession`
+
+Resets the stored access token for the given `ServiceType` **without** affecting the UserId or the persisted refresh token.
+
+Use this on logout — call your logout API endpoint first, then call `ClearSession` to discard the in-memory access token:
+
+1. Call `POST /auth/logout` (or equivalent) with the current refresh token.
+2. Call `ClearSession(ServiceType)` to clear the in-memory access token for that service.
+3. Optionally call `SetUserId("")` to clear the UserId if the session is fully terminated.
+
+> **Note:** `ClearSession` does **not** delete the refresh token file from disk. To fully sign out
+> and prevent auto-login on the next startup, call `SaveRefreshTokenContainer` with an empty
+> container after `ClearSession`.
