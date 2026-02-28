@@ -429,13 +429,11 @@ IdentityProvider->SetAccessTokenContainer(EJWNU_ServiceType::GameServer, NewToke
 ```cpp
 // Save to disk (call after login/refresh to persist the token)
 FJWNU_RefreshTokenContainer RefreshToken(LoginResponse.RefreshToken, LoginResponse.RefreshTokenExpiresAt);
-UJWNU_GIS_ApiIdentityProvider::SetRefreshTokenContainer(
-    EJWNU_ServiceType::GameServer, RefreshToken);
+UJWNU_GIS_ApiIdentityProvider::SetRefreshTokenContainer(EJWNU_ServiceType::GameServer, RefreshToken);
 
 // Load from disk (call on startup to restore a previous session)
 FJWNU_RefreshTokenContainer Loaded;
-if (UJWNU_GIS_ApiIdentityProvider::GetRefreshTokenContainer(
-        EJWNU_ServiceType::GameServer, Loaded))
+if (UJWNU_GIS_ApiIdentityProvider::GetRefreshTokenContainer(EJWNU_ServiceType::GameServer, Loaded))
 {
     UE_LOG(LogTemp, Log, TEXT("Loaded refresh token, expires at %lld"), Loaded.ExpiresAt);
 }
