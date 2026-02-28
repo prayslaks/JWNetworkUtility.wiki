@@ -24,46 +24,48 @@ replaced or extended without touching the others.
 ## 2. Layer Diagram
 
 ```
-┌─────────────────────────────────────────────────────┐
-│  Blueprint Layer                                     │
-│  UJWNU_BFL_ApiClientService (BlueprintFunctionLib)   │
-│    - CallApi → Handle*, SendHttpRequest → Handle*    │
-│    - ConvertJsonStringToStruct / ConvertStructTo     │
-│      JsonString (CustomThunk wildcard)               │
-│    - GetUserId, SetUserId, ClearSession              │
-├─────────────────────────────────────────────────────┤
-│  Handle Layer                                        │
-│  UJWNU_HttpRequestJobHandle (UObject, BlueprintType) │
-│    - Cancel, IsRunning, IsCancelled                  │
-│    - BindJob (internal: Job rebind on 401 refresh)   │
-│    - WaitingForRefresh state management              │
-├─────────────────────────────────────────────────────┤
-│  Service Layer                                       │
-│  UJWNU_GIS_ApiClientService (GameInstanceSubsystem)  │
-│    - CallApi_Template<T>() → Handle*                 │
-│    - CallApi_NoTemplate()  → Handle*                 │
-│    - 401 auto-refresh with per-ServiceType queue     │
-│    - Host & token resolution from providers          │
-├─────────────────────────────────────────────────────┤
-│  Provider Layer                                      │
-│  UJWNU_GIS_ApiIdentityProvider                       │
-│    — AccessTokenContainer + RefreshTokenContainer    │
-│    — UserId/SessionId, DPAPI encryption              │
-│  UJWNU_GIS_ApiHostProvider   — Host URL config (INI) │
-├─────────────────────────────────────────────────────┤
-│  Transport Layer                                     │
-│  UJWNU_GIS_HttpClientHelper (GameInstanceSubsystem)  │
-│    - Response normalization (non-2xx → custom JSON)  │
-│    - SendRequest_* → UJWNU_HttpRequestJob*           │
-│  UJWNU_GIS_HttpRequestJobProcessor                   │
-│    - ProcessHttpRequestJob → UJWNU_HttpRequestJob*   │
-│  UJWNU_HttpRequestJob (UObject)                      │
-│    - Retry, timeout, cancellation                    │
-├─────────────────────────────────────────────────────┤
-│  Utility                                             │
-│  UJWNU_GIS_CustomCodeHelper  — Error code → FText    │
-│  UJWNU_GIS_SteamWorks        — Steam auth tickets (stub only)    │
-└─────────────────────────────────────────────────────┘
+──────────────────────────────────────────────────────────────────────────────────
+  Blueprint Layer                                     
+  UJWNU_BFL_ApiClientService (BlueprintFunctionLib)   
+    - CallApi → Handle*, SendHttpRequest → Handle*    
+    - ConvertJsonStringToStruct / ConvertStructToJsonString (CustomThunk wildcard)               
+    - GetUserId, SetUserId, ClearSession              
+──────────────────────────────────────────────────────────────────────────────────
+  Handle Layer                                        
+  UJWNU_HttpRequestJobHandle (UObject, BlueprintType) 
+    - Cancel, IsRunning, IsCancelled                  
+    - BindJob (internal: Job rebind on 401 refresh)   
+    - WaitingForRefresh state management              
+──────────────────────────────────────────────────────────────────────────────────
+  Service Layer                                       
+  UJWNU_GIS_ApiClientService (GameInstanceSubsystem)  
+    - CallApi_Template<T>() → Handle*                 
+    - CallApi_NoTemplate()  → Handle*                 
+    - 401 auto-refresh with per-ServiceType queue     
+    - Host & token resolution from providers          
+──────────────────────────────────────────────────────────────────────────────────
+  Provider Layer                                      
+  UJWNU_GIS_ApiIdentityProvider                       
+    - AccessTokenContainer + RefreshTokenContainer    
+    - UserId/SessionId, DPAPI encryption              
+  UJWNU_GIS_ApiHostProvider   
+    - Host URL config (INI) 
+──────────────────────────────────────────────────────────────────────────────────
+  Transport Layer                                     
+  UJWNU_GIS_HttpClientHelper (GameInstanceSubsystem)  
+    - Response normalization (non-2xx → custom JSON)  
+    - SendRequest_* → UJWNU_HttpRequestJob*           
+  UJWNU_GIS_HttpRequestJobProcessor                   
+    - ProcessHttpRequestJob → UJWNU_HttpRequestJob*   
+  UJWNU_HttpRequestJob (UObject)                      
+    - Retry, timeout, cancellation                    
+──────────────────────────────────────────────────────────────────────────────────
+  Utility
+  UJWNU_GIS_CustomCodeHelper  
+    - Error code → FText
+  UJWNU_GIS_SteamWorks
+    - Steam auth tickets (stub only)
+──────────────────────────────────────────────────────────────────────────────────
 ```
 
 **Blueprint Layer** — Thin static wrapper. Forwards calls to the Service Layer and returns a
