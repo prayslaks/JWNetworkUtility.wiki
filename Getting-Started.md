@@ -196,8 +196,8 @@ The plugin content folder (`Plugins/JWNetworkUtility/Content`) includes a ready-
 Content/
 ├── Blueprints/
 │   ├── Libraries/
-│   │   └── BML_ApiClientService.uasset   — Blueprint Macro Library for convenient blueprint logic.
-│   └── BP_CppTester.uasset               — Inherits AActor and implements C++ logic using plugin APIs
+│   │   └── BML_ApiClientService.uasset   — BP Macro Library for convenient blueprint logic.
+│   └── BP_CppTester.uasset               — AActor Implements C++ logic using plugin APIs
 ├── Maps/
 │   └── L_TestJWNetworkUtility.uasset     — Pre-configured test level with BP_CppTester placed
 └── Widgets/
