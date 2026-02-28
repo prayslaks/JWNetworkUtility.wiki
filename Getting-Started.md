@@ -201,12 +201,12 @@ Content/
 ├── Maps/
 │   └── L_TestJWNetworkUtility.uasset     — Pre-configured test level with BP_CppTester placed
 └── Widgets/
-    ├── WBP_FullSample.uasset             — Root widget created by the Level Blueprint (contains the other Widget Blueprints)
-    ├── WBP_LoginSample.uasset            — Login only (try logging in with email and password)
-    ├── WBP_RegisterSample.uasset         — Registration flow (send code → verify → register)
-    ├── WBP_ClientDebugSample.uasset      — Client-side debug info (displays UID and tokens; provides UI for calling authorized API endpoints)
-    ├── WBP_ServerDebugSample.uasset      — Server-side debug info (registered users, active sessions)
-    └── WBP_TokenViewerSample.uasset      — Sub-widget used inside WBP_ClientDebugSample to display stored access/refresh token values
+    ├── WBP_FullSample.uasset             — Root widget created by the Level Blueprint
+    ├── WBP_LoginSample.uasset            — Login only
+    ├── WBP_RegisterSample.uasset         — Registration flow
+    ├── WBP_ClientDebugSample.uasset      — Client-side debug info
+    ├── WBP_ServerDebugSample.uasset      — Server-side debug info
+    └── WBP_TokenViewerSample.uasset      — Sub-widget used inside WBP_ClientDebugSample
 ```
 
 ### Opening Test Assets in Content Browser
