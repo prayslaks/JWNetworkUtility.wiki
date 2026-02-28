@@ -197,7 +197,7 @@ Content/
 ├── Blueprints/
 │   ├── Libraries/
 │   │   └── BML_ApiClientService.uasset   — Blueprint Macro Library for convenient blueprint logic.
-│   └── BP_CppTester.uasset               — Inherits AActor and implements C++ logic using plugin APIs (placed in the test level)
+│   └── BP_CppTester.uasset               — Inherits AActor and implements C++ logic using plugin APIs
 ├── Maps/
 │   └── L_TestJWNetworkUtility.uasset     — Pre-configured test level with BP_CppTester placed
 └── Widgets/
